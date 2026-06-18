@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anasha Samuel | Creative Portfolio</title>
+
+  <!--
+  ====================================================================
+    EXTERNAL RESOURCES
+    Fonts : "Barlow Condensed" (bold display headings)
+            "Nunito Sans"      (readable body copy)
+    Icons : Font Awesome 6 (free CDN) — used in service cards & footer
+  ====================================================================
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Nunito+Sans:wght@300;400;600&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+
+  <style>
+    /* ==================================================================
+       DESIGN TOKENS
+       Change these CSS variables to re-theme the entire page instantly.
+    ================================================================== */
+    :root {
+      --bg:          #1a1a1a;          /* page background                  */
+      --bg-alt:      #212121;          /* alternate section background     */
+      --card:        #272727;          /* service card fill                */
+      --green:       #0ecf7c;          /* primary accent colour            */
+      --green-dk:    #0aaa63;          /* darker green (hover states)      */
+      --white:       #f0f0f0;          /* primary text                     */
+      --muted:       #888888;          /* secondary / placeholder text     */
+      --border:      rgba(255,255,255,0.07);
+      --ff-display:  'Barlow Condensed', sans-serif;
+      --ff-body:     'Nunito Sans', sans-serif;
+      --radius:      8px;
+      --ease:        cubic-bezier(.4,0,.2,1);
+    }
+
+    /* ==================================================================
+       RESET & BASE STYLES
+    ================================================================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html  { scroll-behavior: smooth; }
+    body  {
+      background: var(--bg);
+      color: var(--white);
+      font-family: var(--ff-body);
+      font-size: 15px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    a   { text-decoration: none; color: inherit; }
+    ul  { list-style: none; }
+    img { max-width: 100%; display: block; }
+
+    /* ==================================================================
+       SHARED UTILITIES
+    ================================================================== */
+
+    /* Page-width wrapper */
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* Green accent text */
+    .green { color: var(--green); }
+
+    /* Primary filled button */
+    .btn {
+      display: inline-block;
+      padding: 12px 30px;
+      background: var(--green);
+      color: #fff;
+      font-family: var(--ff-body);
+      font-size: 14px;
+      font-weight: 600;
+      border: 2px solid transparent;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: background .25s var(--ease), transform .2s var(--ease);
+    }
+    .btn:hover {
+      background: var(--green-dk);
+      transform: translateY(-2px);
+    }
+
+    /* Small uppercase label above section headings */
+    .eyebrow {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 10px;
+    }
+
+    /* Large section heading */
+    .section-title {
+      font-family: var(--ff-display);
+      font-size: clamp(30px, 4.5vw, 50px);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: .5px;
+    }
+
+    /* ----------------------------------------------------------------
+       SCROLL REVEAL
+       Elements with .reveal start invisible; JS adds .in-view once
+       they enter the viewport, triggering the CSS transition.
+    ---------------------------------------------------------------- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .65s var(--ease), transform .65s var(--ease);
+    }
+    .reveal.in-view { opacity: 1; transform: none; }
+
+    /* Transition-delay helpers for staggered children */
+    .d1 { transition-delay: .08s; }
+    .d2 { transition-delay: .16s; }
+    .d3 { transition-delay: .24s; }
+    .d4 { transition-delay: .32s; }
+    .d5 { transition-delay: .40s; }
+    .d6 { transition-delay: .48s; }
+
+
+    /* ==================================================================
+       NAVIGATION
+    ================================================================== */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 999;
+      background: rgba(26,26,26,.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 66px;
+    }
+
+    /* Brand logo */
+    .logo {
+      font-family: var(--ff-display);
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+    /* Green diamond bullet that matches the original design */
+    .logo::before {
+      content: '◆ ';
+      color: var(--green);
+    }
+
+    /* Desktop nav links */
+    .nav-list {
+      display: flex;
+      gap: 36px;
+    }
+    .nav-list a {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--muted);
+      transition: color .2s;
+      position: relative;
+    }
+    /* Green underline slide-in on hover / active */
+    .nav-list a::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: -4px;
+      width: 0; height: 2px;
+      background: var(--green);
+      transition: width .25s var(--ease);
+    }
+    .nav-list a:hover,
+    .nav-list a.active { color: var(--white); }
+    .nav-list a:hover::after,
+    .nav-list a.active::after { width: 100%; }
+
+    /* Hamburger button — hidden on desktop, shown on mobile */
+    .burger {
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 26px; height: 18px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+    }
+    .burger span {
+      display: block;
+      height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: transform .3s var(--ease), opacity .3s;
+    }
+    /* Animate 3 lines → X when .open is added */
+    .burger.open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .burger.open span:nth-child(2) { opacity: 0; }
+    .burger.open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+
+    /* ==================================================================
+       HERO SECTION
+    ================================================================== */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 66px;        /* compensate for fixed header height  */
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Soft radial green glow behind the right (image) column */
+    #hero::after {
+      content: '';
+      position: absolute;
+      right: -10%; top: 0; bottom: 0;
+      width: 55%;
+      background: radial-gradient(
+        ellipse 65% 80% at 80% 50%,
+        rgba(14,207,124,.08) 0%,
+        transparent 70%
+      );
+      pointer-events: none;
+    }
+
+    /* Two-column layout: text left, image right */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 60px;
+      align-items: center;
+      width: 100%;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ---- Greeting / sub-heading ---- */
+    .hero-hi {
+      font-size: 17px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    /* ---- Main H1 ---- */
+    .hero-name {
+      font-family: var(--ff-display);
+      font-size: clamp(56px, 9vw, 100px);
+      font-weight: 800;
+      line-height: .95;
+      letter-spacing: 1px;
+      margin-bottom: 18px;
+    }
+
+    /* Blinking | cursor appended to the typed text via CSS ::after */
+    #typed-text::after {
+      content: '|';
+      color: var(--green);
+      animation: blink .75s step-end infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .hero-sub {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 380px;
+      margin-bottom: 36px;
+    }
+
+    /* ---- Contact metadata strip ---- */
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0;
+      margin-top: 40px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+    }
+    .meta-item {
+      padding-right: 32px;
+      margin-right: 32px;
+      border-right: 1px solid var(--border);
+    }
+    .meta-item:last-child { border-right: none; margin-right: 0; padding-right: 0; }
+    .meta-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+    .meta-value { font-size: 13.5px; }
+
+    /* ---- Hero image (right column) ---- */
+    .hero-img-wrap {
+      position: relative;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .hero-img-inner {
+      position: relative;
+      width: 390px;
+    }
+    /* Decorative offset border frame */
+    .hero-img-inner::before {
+      content: '';
+      position: absolute;
+      top: -14px; left: -14px; right: 14px; bottom: 14px;
+      border: 2px solid var(--green);
+      border-radius: var(--radius);
+      opacity: .22;
+      z-index: 0;
+      transition: opacity .3s;
+    }
+    .hero-img-inner:hover::before { opacity: .45; }
+
+    .hero-img-inner img {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 500px;
+      object-fit: cover;
+      object-position: top center;
+      border-radius: var(--radius);
+      filter: grayscale(20%) brightness(.9);
+      transition: filter .4s var(--ease);
+    }
+    .hero-img-inner:hover img { filter: grayscale(0%) brightness(1); }
+
+    /* Vertical "Scroll Down" text on the far right edge */
+    .scroll-hint {
+      position: absolute;
+      right: -52px; top: 50%;
+      transform: translateY(-50%) rotate(90deg);
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+    }
+    .scroll-hint::after {
+      content: '';
+      display: block;
+      width: 36px; height: 1px;
+      background: var(--muted);
+    }
+
+    /* Dot indicator matching the original design */
+    .img-dot {
+      position: absolute;
+      top: 10px; right: -28px;
+      width: 12px; height: 12px;
+      border: 2px solid var(--green);
+      border-radius: 50%;
+      z-index: 2;
+    }
+
+
+    /* ==================================================================
+       ABOUT SECTION
+    ================================================================== */
+    #about {
+      background: var(--bg-alt);
+      padding: 100px 0;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    /* Profile photo with hover zoom */
+    .about-photo {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .about-photo img {
+      width: 100%;
+      height: 380px;
+      object-fit: cover;
+      object-position: top center;
+      transition: transform .5s var(--ease);
+    }
+    .about-photo:hover img { transform: scale(1.04); }
+    /* Thin green bar along bottom edge */
+    .about-photo::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: 0; right: 0;
+      height: 3px;
+      background: var(--green);
+    }
+
+    .about-text h2 { margin-bottom: 16px; }
+    .about-text p {
+      color: var(--muted);
+      font-size: 14.5px;
+      max-width: 520px;
+      margin-bottom: 22px;
+    }
+
+    /* Two-column personal-details grid */
+    .details-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 24px;
+      padding: 20px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+    .detail-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 13.5px;
+    }
+    .detail-row strong {
+      color: var(--muted);
+      font-weight: 600;
+      min-width: 56px;
+    }
+
+
+    /* ==================================================================
+       SERVICES SECTION
+    ================================================================== */
+    #services {
+      padding: 100px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Ghost watermark behind the section heading */
+    .watermark {
+      position: absolute;
+      top: 64px; left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--ff-display);
+      font-size: clamp(70px, 13vw, 150px);
+      font-weight: 800;
+      color: rgba(255,255,255,.025);
+      white-space: nowrap;
+      letter-spacing: 8px;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .services-header { margin-bottom: 52px; }
+
+    /* 3-column grid matching the original layout */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    /* Individual service card */
+    .srv-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 34px 28px 30px;
+      transition:
+        transform    .28s var(--ease),
+        border-color .28s var(--ease),
+        box-shadow   .28s var(--ease);
+    }
+    .srv-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--green);
+      box-shadow: 0 16px 48px rgba(14,207,124,.12);
+    }
+
+    /* Rounded icon box inside each card */
+    .srv-icon {
+      width: 54px; height: 54px;
+      background: rgba(14,207,124,.1);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 22px;
+      transition: background .28s;
+    }
+    .srv-card:hover .srv-icon { background: rgba(14,207,124,.2); }
+    .srv-icon i { font-size: 22px; color: var(--green); }
+
+    .srv-card h3 { font-size: 15.5px; font-weight: 600; margin-bottom: 10px; }
+    .srv-card p  { font-size: 13px; color: var(--muted); line-height: 1.65; }
+
+
+    /* ==================================================================
+       SKILLS / PROGRESS BARS
+    ================================================================== */
+    #skills {
+      background: var(--bg-alt);
+      padding: 100px 0;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: start;
+    }
+
+    .skills-intro p {
+      color: var(--muted);
+      font-size: 14.5px;
+      margin-top: 16px;
+      max-width: 380px;
+    }
+
+    /* Each skill row */
+    .bar-list { display: flex; flex-direction: column; gap: 24px; }
+
+    .bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13.5px;
+      font-weight: 600;
+      margin-bottom: 9px;
+    }
+    .bar-head span { color: var(--green); }
+
+    /* Track (grey background) */
+    .bar-track {
+      width: 100%;
+      height: 5px;
+      background: rgba(255,255,255,.07);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    /* Fill — width starts at 0, JS animates it when scrolled into view */
+    .bar-fill {
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, var(--green), #6effc4);
+      border-radius: 99px;
+      transition: width 1.3s var(--ease);
+    }
+
+
+    /* ==================================================================
+       CONTACT SECTION
+    ================================================================== */
+    #contact { padding: 100px 0; }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .contact-info p {
+      color: var(--muted);
+      font-size: 14.5px;
+      margin: 14px 0 30px;
+      max-width: 380px;
+    }
+
+    /* Contact detail list */
+    .cinfo-list { display: flex; flex-direction: column; gap: 18px; }
+    .cinfo-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 14px;
+    }
+    .cinfo-icon {
+      width: 42px; height: 42px;
+      flex-shrink: 0;
+      background: rgba(14,207,124,.1);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cinfo-icon i { color: var(--green); font-size: 16px; }
+
+    /* Contact form layout */
+    .contact-form { display: flex; flex-direction: column; gap: 14px; }
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    /* Input & textarea shared style */
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 16px;
+      color: var(--white);
+      font-family: var(--ff-body);
+      font-size: 14px;
+      outline: none;
+      transition: border-color .22s;
+    }
+    .contact-form input::placeholder,
+    .contact-form textarea::placeholder { color: var(--muted); }
+    .contact-form input:focus,
+    .contact-form textarea:focus { border-color: var(--green); }
+    .contact-form textarea { resize: vertical; min-height: 130px; }
+    .contact-form .btn { border: none; font-size: 14.5px; }
+
+    /* Feedback message shown after submit */
+    #form-msg {
+      display: none;
+      font-size: 13.5px;
+      text-align: center;
+      padding: 10px;
+      border-radius: var(--radius);
+    }
+    #form-msg.ok  { color: var(--green); background: rgba(14,207,124,.08); }
+    #form-msg.err { color: #ff5f5f;      background: rgba(255,95,95,.08);  }
+
+
+    /* ==================================================================
+       FOOTER
+    ================================================================== */
+    footer {
+      background: var(--bg-alt);
+      border-top: 1px solid var(--border);
+      padding: 36px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-copy { font-size: 13px; color: var(--muted); }
+    .footer-copy strong { color: var(--green); font-weight: 600; }
+
+    /* Social icon circles */
+    .socials { display: flex; gap: 10px; }
+    .socials a {
+      width: 38px; height: 38px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      color: var(--muted);
+      transition: color .22s, border-color .22s, background .22s;
+    }
+    .socials a:hover {
+      color: var(--green);
+      border-color: var(--green);
+      background: rgba(14,207,124,.08);
+    }
+
+
+    /* ==================================================================
+       RESPONSIVE — TABLET ( ≤ 900px )
+    ================================================================== */
+    @media (max-width: 900px) {
+      .hero-grid     { grid-template-columns: 1fr; text-align: center; }
+      .hero-sub      { margin: 0 auto 36px; }
+      .hero-img-wrap { justify-content: center; }
+      .hero-img-inner { width: 320px; }
+      .hero-img-inner::before { display: none; }
+      .scroll-hint   { display: none; }
+      .hero-meta     { justify-content: center; }
+
+      .about-grid    { grid-template-columns: 1fr; }
+      .about-photo   { max-width: 260px; }
+
+      .skills-grid   { grid-template-columns: 1fr; }
+      .contact-grid  { grid-template-columns: 1fr; }
+    }
+
+    /* ==================================================================
+       RESPONSIVE — MOBILE ( ≤ 620px )
+    ================================================================== */
+    @media (max-width: 620px) {
+      /* Show hamburger, hide desktop nav */
+      .burger   { display: flex; }
+      .nav-list {
+        display: none;
+        position: fixed;
+        top: 66px; left: 0; right: 0;
+        background: var(--bg-alt);
+        flex-direction: column;
+        gap: 0;
+        border-bottom: 1px solid var(--border);
+        padding: 8px 0;
+        z-index: 998;
+      }
+      .nav-list.open { display: flex; }
+      .nav-list li a { display: block; padding: 14px 28px; }
+
+      .services-grid { grid-template-columns: 1fr; }
+      .form-row-2    { grid-template-columns: 1fr; }
+      .details-grid  { grid-template-columns: 1fr; }
+      .footer-inner  { justify-content: center; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================================================================
+       HEADER / NAVIGATION
+  ================================================================ -->
+  <header>
+    <nav class="wrap nav-wrap">
+
+      <!-- ✏️ EDIT: Change the brand/logo name here -->
+      <a href="#hero" class="logo">THEPRO</a>
+
+      <!-- Desktop navigation links -->
+      <ul class="nav-list" id="navMenu">
+        <li><a href="#hero"     class="active">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <!-- Mobile hamburger (visible only on small screens) -->
+      <button class="burger" id="burgerBtn" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+    </nav>
+  </header>
+
+
+  <!-- ================================================================
+       HERO SECTION
+  ================================================================ -->
+  <section id="hero">
+    <div class="wrap hero-grid">
+
+      <!-- LEFT COLUMN: text + CTA + meta info -->
+      <div class="hero-left">
+
+        <p class="hero-hi reveal">Hi There!</p>
+
+        <!--
+          The span #typed-text is filled by the JS typing animation below.
+          ✏️ EDIT: Change roles in the JavaScript `roles` array (see bottom).
+        -->
+        <h1 class="hero-name reveal d1">
+          I am <span class="green" id="typed-text"></span>
+        </h1>
+
+        <!-- ✏️ EDIT: Update tagline below -->
+        <p class="hero-sub reveal d2">
+          Turning imagination into vivid 3D worlds, bold graphics, and rock-solid networks.
+        </p>
+
+        <a href="#contact" class="btn reveal d3">Contact Me</a>
+
+        <!-- ✏️ EDIT: Update email, phone, and location -->
+        <div class="hero-meta reveal d4">
+          <div class="meta-item">
+            <span class="meta-label">Email</span>
+            <span class="meta-value">anashasamuel@gmail.com</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Phone</span>
+            <span class="meta-value">+234-706-420-7685</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Location</span>
+            <span class="meta-value">Benue, Nigeria</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT COLUMN: profile image -->
+      <div class="hero-img-wrap reveal d2">
+        <div class="hero-img-inner">
+          <!--
+            ✏️ EDIT: Replace src with the path to your own photo.
+            Recommended: 600x700 px portrait, face near the top.
+          -->
+          <img
+            src="img/focus.png"
+            alt="Anasha Samuel — Profile Photo"
+          />
+          <!-- Small dot indicator (matches original design) -->
+          <div class="img-dot"></div>
+        </div>
+        <!-- Vertical scroll hint text -->
+        <span class="scroll-hint">Scroll Down</span>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ================================================================
+       ABOUT SECTION
+  ================================================================ -->
+  <section id="about">
+    <div class="wrap about-grid">
+
+      <!-- About photo (can be same or different from hero) -->
+      <div class="about-photo reveal">
+        <!--
+          ✏️ EDIT: Replace src with your portrait photo.
+        -->
+        <img
+          src="img/Dramatic portrait in black and white.png"
+          alt="Anasha Samuel"
+        />
+      </div>
+
+      <!-- Bio and personal details -->
+      <div class="about-text reveal d2">
+
+        <span class="eyebrow">Who am I?</span>
+
+        <!-- ✏️ EDIT: Name and profession description -->
+        <h2 class="section-title">
+          I'm <span class="green">Anasha Samuel</span>,<br />
+          a Creative 3D Artist &amp; Designer
+        </h2>
+
+        <!-- ✏️ EDIT: Bio paragraph -->
+        <p>
+          Passionate about bringing ideas to life through immersive 3D modelling, bold
+          graphic design, precise typography, and reliable network infrastructure. I blend
+          artistic vision with technical skill to deliver work that truly resonates.
+        </p>
+
+        <!-- Personal detail rows — 2 columns -->
+        <div class="details-grid">
+          <!-- ✏️ EDIT: Update all values below -->
+          <div class="detail-row"><strong>Name:</strong>  Anasha Samuel</div>
+          <div class="detail-row"><strong>From:</strong>  Benue, Nigeria</div>
+          <div class="detail-row"><strong>Age:</strong>   28</div>
+          <div class="detail-row"><strong>Email:</strong> anashasamuel@gmail.com</div>
+        </div>
+
+        <!--
+          ✏️ EDIT: Replace href="#" with the path/URL to your CV file.
+                   e.g. href="files/anasha-samuel-cv.pdf"
+        -->
+        <a href="https://docs.google.com/document/d/1QpJqAolT4SSo_Du5OpF9UfaRxc-NGmcJ/edit?usp=drive_link&ouid=103568511929281798400&rtpof=true&sd=true" class="btn">Download CV</a>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ================================================================
+       SERVICES SECTION
+  ================================================================ -->
+  <section id="services">
+
+    <!-- Large ghost text watermark behind the heading -->
+    <span class="watermark" aria-hidden="true">SERVICES</span>
+
+    <div class="wrap">
+
+      <div class="services-header reveal">
+        <span class="eyebrow">What I Do</span>
+        <h2 class="section-title">My Services</h2>
+      </div>
+
+      <!-- 6 cards in a 3×2 grid -->
+      <div class="services-grid">
+
+        <!-- Card 1 — 3D Modeling -->
+        <!-- ✏️ EDIT: Change fa icon class, title, and description per card -->
+        <div class="srv-card reveal d1">
+          <div class="srv-icon"><i class="fa-solid fa-cube"></i></div>
+          <h3>3D Modeling / Artist</h3>
+          <p>Crafting detailed 3D assets, characters, environments, and product visualisations for games, film, and AR/VR pipelines.</p>
+        </div>
+
+        <!-- Card 2 — Graphics Design -->
+        <div class="srv-card reveal d2">
+          <div class="srv-icon"><i class="fa-solid fa-pen-ruler"></i></div>
+          <h3>Graphics Design</h3>
+          <p>Logos, brand identities, social media content, and print materials designed with sharp aesthetics and clear messaging.</p>
+        </div>
+
+        <!-- Card 3 — Typist -->
+        <div class="srv-card reveal d3">
+          <div class="srv-icon"><i class="fa-solid fa-keyboard"></i></div>
+          <h3>Professional Typist</h3>
+          <p>Fast, accurate document creation, data entry, transcription, and copy-typing services with clean formatting and quick delivery.</p>
+        </div>
+
+        <!-- Card 4 — Networking -->
+        <div class="srv-card reveal d4">
+          <div class="srv-icon"><i class="fa-solid fa-network-wired"></i></div>
+          <h3>Networking</h3>
+          <p>Planning, configuring, and troubleshooting LAN/WAN infrastructure for secure, high-performance connectivity in any environment.</p>
+        </div>
+
+        <!-- Card 5 — Brand Identity -->
+        <div class="srv-card reveal d5">
+          <div class="srv-icon"><i class="fa-solid fa-layer-group"></i></div>
+          <h3>Brand Identity</h3>
+          <p>Complete brand packages — logos, style guides, and visual systems that communicate your story consistently across every touchpoint.</p>
+        </div>
+
+        <!-- Card 6 — Creative Direction -->
+        <div class="srv-card reveal d6">
+          <div class="srv-icon"><i class="fa-solid fa-chart-bar"></i></div>
+          <h3>Creative Direction</h3>
+          <p>Concept development and art direction for campaigns and digital experiences that command attention and inspire action.</p>
+        </div>
+
+      </div><!-- /.services-grid -->
+    </div>
+  </section>
+
+
+  <!-- ================================================================
+       SKILLS SECTION
+  ================================================================ -->
+  <section id="skills">
+    <div class="wrap skills-grid">
+
+      <!-- Left: intro text -->
+      <div class="skills-intro reveal">
+        <span class="eyebrow">Expertise</span>
+        <h2 class="section-title">My Core <span class="green">Skills</span></h2>
+        <p>
+          Years of hands-on practice across creative and technical disciplines have
+          built a versatile skill set ready for any challenge.
+        </p>
+      </div>
+
+      <!-- Right: animated progress bars -->
+      <!--
+        ✏️ EDIT: Change skill label text and data-w (0–100 percentage) values.
+                  The JS reads data-w and animates the bar width on scroll.
+      -->
+      <div class="bar-list reveal d2" id="skillBars">
+
+        <div class="bar-item">
+          <div class="bar-head">3D Modelling &amp; Animation <span>90%</span></div>
+          <div class="bar-track"><div class="bar-fill" data-w="90"></div></div>
+        </div>
+
+        <div class="bar-item">
+          <div class="bar-head">Graphics Design <span>88%</span></div>
+          <div class="bar-track"><div class="bar-fill" data-w="88"></div></div>
+        </div>
+
+        <div class="bar-item">
+          <div class="bar-head">Typography &amp; Document Layout <span>85%</span></div>
+          <div class="bar-track"><div class="bar-fill" data-w="85"></div></div>
+        </div>
+
+        <div class="bar-item">
+          <div class="bar-head">Network Administration <span>80%</span></div>
+          <div class="bar-track"><div class="bar-fill" data-w="80"></div></div>
+        </div>
+
+        <div class="bar-item">
+          <div class="bar-head">Adobe Creative Suite <span>92%</span></div>
+          <div class="bar-track"><div class="bar-fill" data-w="92"></div></div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ================================================================
+       CONTACT SECTION
+  ================================================================ -->
+  <section id="contact">
+    <div class="wrap contact-grid">
+
+      <!-- Left: contact info -->
+      <div class="contact-info reveal">
+        <span class="eyebrow">Get In Touch</span>
+        <h2 class="section-title">Let's Work <span class="green">Together</span></h2>
+
+        <!-- ✏️ EDIT: Update intro text -->
+        <p>Have a project in mind or just want to say hello? Fill out the form and I'll get back to you as soon as possible.</p>
+
+        <!-- ✏️ EDIT: Update email, phone, location -->
+        <ul class="cinfo-list">
+          <li class="cinfo-item">
+            <div class="cinfo-icon"><i class="fa-solid fa-envelope"></i></div>
+            anashasamuel@gmail.com
+          </li>
+          <li class="cinfo-item">
+            <div class="cinfo-icon"><i class="fa-solid fa-phone"></i></div>
+            +234-706-420-7685
+          </li>
+          <li class="cinfo-item">
+            <div class="cinfo-icon"><i class="fa-solid fa-location-dot"></i></div>
+            Benue, Nigeria
+          </li>
+        </ul>
+      </div>
+
+      <!-- Right: contact form -->
+      <div class="contact-form reveal d2">
+
+        <!-- Name + Email side by side -->
+        <div class="form-row-2">
+          <input type="text"  id="fName"    placeholder="Your Name"  />
+          <input type="email" id="fEmail"   placeholder="Your Email" />
+        </div>
+
+        <input  type="text"   id="fSubject" placeholder="Subject" />
+        <textarea             id="fMessage" placeholder="Your Message…"></textarea>
+
+        <!-- Calls the JS handleSubmit() function -->
+        <button class="btn" onclick="handleSubmit()">Send Message</button>
+
+        <!-- Success / error feedback (shown after clicking Send) -->
+        <p id="form-msg"></p>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ================================================================
+       FOOTER
+  ================================================================ -->
+  <footer>
+    <div class="wrap footer-inner">
+
+      <!-- ✏️ EDIT: Year and name -->
+      <p class="footer-copy">
+        &copy; 2026 <strong>Anasha Samuel</strong>. All rights reserved.
+      </p>
+
+      <!-- ✏️ EDIT: Replace # with real social profile URLs -->
+      <div class="socials">
+        <a href="#" aria-label="LinkedIn">  <i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#" aria-label="Behance">   <i class="fa-brands fa-behance"></i></a>
+        <a href="#" aria-label="Instagram"> <i class="fa-brands fa-instagram"></i></a>
+        <a href="#" aria-label="Twitter/X"> <i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#" aria-label="YouTube">   <i class="fa-brands fa-youtube"></i></a>
+      </div>
+
+    </div>
+  </footer>
+
+
+  <!-- ================================================================
+       JAVASCRIPT
+  ================================================================ -->
+  <script>
+
+    /* ----------------------------------------------------------------
+       1. MOBILE HAMBURGER MENU TOGGLE
+          Clicking the burger button toggles .open on both the button
+          (to animate the lines into an X) and the nav list (to show it).
+    ---------------------------------------------------------------- */
+    const burgerBtn = document.getElementById('burgerBtn');
+    const navMenu   = document.getElementById('navMenu');
+
+    burgerBtn.addEventListener('click', () => {
+      burgerBtn.classList.toggle('open');
+      navMenu.classList.toggle('open');
+    });
+
+    // Close the mobile menu when any nav link is tapped
+    navMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        burgerBtn.classList.remove('open');
+        navMenu.classList.remove('open');
+      });
+    });
+
+
+    /* ----------------------------------------------------------------
+       2. ACTIVE NAV HIGHLIGHT ON SCROLL
+          As the user scrolls, the matching nav link gets .active,
+          which applies the green colour + underline indicator.
+    ---------------------------------------------------------------- */
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-list a');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(sec => {
+        // Mark a section "current" when we've scrolled 100px past its top
+        if (window.scrollY >= sec.offsetTop - 100) {
+          current = sec.getAttribute('id');
+        }
+      });
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === '#' + current) {
+          link.classList.add('active');
+        }
+      });
+    }, { passive: true });
+
+
+    /* ----------------------------------------------------------------
+       3. SCROLL REVEAL — INTERSECTION OBSERVER
+          Watches every .reveal element; adds .in-view when the element
+          enters the viewport, triggering the CSS fade-up transition.
+    ---------------------------------------------------------------- */
+    const revealEls = document.querySelectorAll('.reveal');
+
+    const revealObserver = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+            revealObserver.unobserve(entry.target); // animate once only
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    revealEls.forEach(el => revealObserver.observe(el));
+
+
+    /* ----------------------------------------------------------------
+       4. SKILL BAR ANIMATION — INTERSECTION OBSERVER
+          When the skill bars container scrolls into view, each bar's
+          width is set to its data-w value, triggering the CSS transition.
+    ---------------------------------------------------------------- */
+    const skillBarsEl = document.getElementById('skillBars');
+
+    const barObserver = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.querySelectorAll('.bar-fill').forEach(bar => {
+              bar.style.width = bar.dataset.w + '%'; // animate the fill
+            });
+            barObserver.unobserve(entry.target); // run only once
+          }
+        });
+      },
+      { threshold: 0.25 }
+    );
+
+    barObserver.observe(skillBarsEl);
+
+
+    /* ----------------------------------------------------------------
+       5. TYPING ANIMATION
+          Types each role in the array character-by-character, pauses,
+          then deletes it before moving on to the next.
+
+          ✏️ EDIT: Add, remove, or rename entries in the roles array.
+    ---------------------------------------------------------------- */
+    const roles = [
+      '3D Artist',
+      'Graphics Designer',
+      'Professional Typist',
+      'Networker',
+    ];
+
+    let roleIdx  = 0;     // index of the currently displayed role
+    let charIdx  = 0;     // how many characters are currently visible
+    let deleting = false; // whether we are currently deleting characters
+
+    const typedEl = document.getElementById('typed-text');
+
+    function typeLoop() {
+      const role  = roles[roleIdx];
+      let   delay = deleting ? 55 : 95;   // delete faster than typing
+
+      if (deleting) {
+        charIdx--;
+        typedEl.textContent = role.slice(0, charIdx);
+      } else {
+        charIdx++;
+        typedEl.textContent = role.slice(0, charIdx);
+      }
+
+      if (!deleting && charIdx === role.length) {
+        delay    = 2000;   // pause after fully typing the role
+        deleting = true;
+      } else if (deleting && charIdx === 0) {
+        deleting = false;
+        roleIdx  = (roleIdx + 1) % roles.length; // advance to next role
+        delay    = 350;
+      }
+
+      setTimeout(typeLoop, delay);
+    }
+
+    typeLoop(); // start animation on page load
+
+
+    /* ----------------------------------------------------------------
+       6. CONTACT FORM HANDLER
+          Validates required fields and email format, then shows a
+          success or error message.
+
+          ✏️ EDIT FOR PRODUCTION: Replace the simulated success block
+          with a real fetch() call to Formspree, EmailJS, or your
+          own backend API endpoint.
+    ---------------------------------------------------------------- */
+    function handleSubmit() {
+      const name    = document.getElementById('fName').value.trim();
+      const email   = document.getElementById('fEmail').value.trim();
+      const subject = document.getElementById('fSubject').value.trim();
+      const message = document.getElementById('fMessage').value.trim();
+      const msgEl   = document.getElementById('form-msg');
+
+      // --- Validation: all fields required ---
+      if (!name || !email || !subject || !message) {
+        msgEl.textContent   = '⚠️  Please fill in all fields before sending.';
+        msgEl.className     = 'err';
+        msgEl.style.display = 'block';
+        return;
+      }
+
+      // --- Validation: basic email format check ---
+      const emailOK = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      if (!emailOK) {
+        msgEl.textContent   = '⚠️  Please enter a valid email address.';
+        msgEl.className     = 'err';
+        msgEl.style.display = 'block';
+        return;
+      }
+
+      // --- TODO: Replace with a real API call ---
+      // Example using Formspree:
+      // fetch('https://formspree.io/f/YOUR_FORM_ID', {
+      //   method: 'POST',
+      //   headers: { 'Content-Type': 'application/json' },
+      //   body: JSON.stringify({ name, email, subject, message })
+      // })
+      // .then(res => res.ok ? showSuccess() : showError());
+
+      // Simulated success (demo only):
+      msgEl.textContent   = "✅  Message sent! I'll be in touch soon.";
+      msgEl.className     = 'ok';
+      msgEl.style.display = 'block';
+
+      // Clear the form fields
+      ['fName', 'fEmail', 'fSubject', 'fMessage'].forEach(id => {
+        document.getElementById(id).value = '';
+      });
+    }
+
+  </script>
+
+</body>
+</html>
